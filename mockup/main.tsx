@@ -161,7 +161,11 @@ function Board() {
     if (scenario === 'real') q.set('scenario', 'real');
     else q.delete('scenario');
     const s = q.toString();
-    history.replaceState(null, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
+    try {
+      history.replaceState(null, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
+    } catch {
+      // Cadre isolé (hébergement de la planche) : le scénario reste dans l'état de la page.
+    }
   }, [scenario]);
 
   const meta = ROUTES.find((r) => r.id === route)!;
