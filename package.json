@@ -6,7 +6,7 @@
   "type": "module",
   "license": "UNLICENSED",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "vite",
@@ -15,7 +15,6 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test --trace off",
     "verify": "npm run typecheck && npm run test && npm run build && npm run test:e2e",
     "android:sync": "npm run build && cap sync android",

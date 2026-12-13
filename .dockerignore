@@ -1,0 +1,12 @@
+node_modules
+dist
+out
+android/app/build
+android/build
+android/.gradle
+android/app/src/main/assets/public
+android/local.properties
+test-results
+playwright-report
+.git
+*.apk
