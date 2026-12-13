@@ -46,7 +46,7 @@ Nom de fichier : `polo-os-trajets-<AAAAMMJJ-HHMM>.json` (heure locale).
   "format": "polo-os.trips-export",
   "version": 1,
   "exportedAt": "2026-12-13T21:40:00.000Z",
-  "generator": { "name": "Polo OS", "version": "0.1.0" },
+  "generator": { "name": "Polo OS", "version": "0.2.0" },
   "trips": [
     {
       "trip": { "id": "…", "schema": "polo-os.trip/1", "provenance": "measured", "…": "…" },

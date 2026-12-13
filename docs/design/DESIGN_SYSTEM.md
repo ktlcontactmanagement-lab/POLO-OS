@@ -1,110 +1,160 @@
-# Design system — Direction artistique A « OEM Premium »
+# Design system — Polo OS « Dynamic Premium / Copper Edition »
 
-**Statut : version initiale, provisoire.** La direction artistique est fixée (OEM Premium). Palette, police et logo ne le sont **pas** : ils seront ajustés après la phase de références (`REFERENCE_BRIEF.md`). Toute valeur vit dans un seul fichier : `src/ui/theme/tokens.ts`.
+*Version maquette, 13/12/2026. Source unique des valeurs : `mockup/tokens.ts`, à reporter dans `src/ui/theme/tokens.ts` lors de l'intégration (D-09). L'ancien système « OEM Premium » est archivé : `archive/DESIGN_SYSTEM_v0_oem.md`. Toutes les valeurs restent à vérifier sur l'écran réel de l'autoradio (luminosité, angle de vue, reflets).*
+
+Planche visuelle : `mockups/10-jetons.png` (ou `npm run mockup:dev`, onglet « Jetons »).
 
 ## 1. Principes
 
-1. **Lisible d'un coup d'œil** : une information principale par carte, chiffres grands, libellés courts.
-2. **Sobre** : surfaces sombres et calmes, un seul accent froid, aucune décoration (pas de dégradé décoratif, pas d'effet verre, pas de 3D).
-3. **Tactile en roulant** : cibles d'au moins 64 px, 76 px pour les actions principales, espacement généreux.
-4. **Honnête** : une donnée absente s'affiche « – – » avec sa raison ; le simulé a sa propre couleur ; l'état de chaque source est visible en permanence.
-5. **Calme** : animations courtes (120–320 ms), aucune animation permanente, toutes désactivables.
+1. **La voiture d'abord.** Une seule information domine chaque zone ; la Polo est présente sans décorer.
+2. **Héritage analogique, précision numérique.** Graduations, filets fins, lumière chaude localisée ; chiffres larges en Inter, unités séparées des valeurs.
+3. **Le cuivre se mérite.** Il signale l'action principale, l'élément actif, la navigation importante et les détails du véhicule. Il n'habille jamais tout un écran.
+4. **La vérité des données.** Chaque valeur a un état (§6). Le simulé n'est jamais présenté comme réel.
+5. **Moins de contenants.** Des filets et de l'espace plutôt que des cartes ; jamais de carte dans une carte.
 
-## 2. Couleurs (provisoires)
+## 2. Couleurs
 
-Rapports de contraste **calculés** sur la surface des cartes (`surface1`), vérifiés par `tests/design-tokens.test.ts`.
+### 2.1 Palette
 
-| Rôle | Sombre | Contraste | Clair | Contraste | Usage |
-|---|---|---|---|---|---|
-| `bg` | `#0A0B0D` | — | `#ECEEF1` | — | Fond d'écran |
-| `surface1` | `#121417` | — | `#FFFFFF` | — | Cartes |
-| `textPrimary` | `#F1F3F5` | 16,6 | `#0E1114` | 18,9 | Valeurs, titres |
-| `textSecondary` | `#A6ACB4` | 8,1 | `#4A515B` | 8,0 | Libellés |
-| `textTertiary` | `#7C838D` | 4,8 | `#6A717B` | 4,9 | Unités, mentions |
-| `accent` | `#8FB8DE` | 8,9 | `#2D6AA3` | 5,7 | Action principale, sélection |
-| `positive` | `#62C394` | 8,6 | `#1D7A4C` | 5,3 | Connecté, OK |
-| `warning` | `#E2B54A` | 9,6 | `#8A5A00` | 5,9 | Dégradé, attention |
-| `critical` | `#EE6E62` | 6,2 | `#B3261E` | 6,5 | Erreur, alerte critique |
-| `simulated` | `#B9A2F2` | 8,4 | `#6A48C2` | 6,3 | **Réservé** aux données simulées |
-| `textOnAccent` sur `accent` | | 9,4 | | 5,7 | Texte des boutons principaux |
+| Jeton | Valeur | Origine | Usage |
+|---|---|---|---|
+| `background` | `#090B0F` | Brief | Fond de l'application |
+| `surface` | `#12161C` | Brief | Zones groupées (tuiles, ligne sélectionnée, segment) |
+| `surfaceElevated` | `#191F27` | Brief | Boutons secondaires, éléments au-dessus d'une surface, toast |
+| `border` | `#2B323B` | Brief | Séparateurs verticaux du dock, fins de graduation, bordures **rares** |
+| `hairline` | `rgba(255,255,255,0.06)` | Ajout | Filets entre lignes de contenu |
+| `copper` | `#B8734B` | Brief | Fond du bouton principal, indicateurs actifs (traits de 2–3 px) |
+| `copperLight` | `#D69A70` | Brief | Texte ou icône cuivre (élément actif), filet de lumière, valeurs « ouvert » |
+| `copperMuted` | `#754B35` | Brief | Décor uniquement (début de dégradé, filet de note) — **jamais pour du texte** |
+| `textPrimary` | `#F2F3F5` | Brief | Texte et valeurs |
+| `textSecondary` | `#A8AFB8` | Brief | Texte d'appui, valeurs anciennes |
+| `textTertiary` | `#7D858F` | Ajout | Étiquettes en capitales, légendes, unités discrètes |
+| `success` | `#5DBE8A` | Ajout | Source réelle et fraîche (pastille), état sain |
+| `warning` | `#E3B341` | Ajout | Valeur ancienne, réserve, avertissement |
+| `error` | `#EC5F55` | Ajout | Erreur, alerte critique |
+| `info` | `#8DB4D9` | Ajout | Bleu fonctionnel secondaire : information neutre uniquement |
+| `simulated` | `#A994E8` | Ajout | **Réservé** à l'indicateur de simulation |
+| `textOnCopper` | `#090B0F` | Ajout | Texte sur fond cuivre |
+
+### 2.2 Contrastes calculés (formule WCAG 2.x)
+
+| Couleur | sur `background` | sur `surface` | sur `surfaceElevated` |
+|---|---|---|---|
+| `textPrimary` | 17,74 | 16,34 | 14,93 |
+| `textSecondary` | 8,90 | 8,20 | 7,49 |
+| `textTertiary` | 5,27 | 4,86 | 4,44 |
+| `copper` | 5,24 | 4,83 | 4,41 |
+| `copperLight` | 8,17 | 7,53 | 6,88 |
+| `copperMuted` | 2,64 | 2,43 | 2,22 |
+| `success` | 8,63 | 7,95 | 7,26 |
+| `warning` | 10,12 | 9,32 | 8,52 |
+| `error` | 5,94 | 5,47 | 5,00 |
+| `info` | 9,06 | 8,35 | 7,63 |
+| `simulated` | 7,58 | 6,99 | 6,39 |
+| `border` | 1,52 | 1,40 | 1,28 |
+
+Paires sur fond cuivre : `background` sur `copper` **5,24**, `background` sur `copperLight` 8,17, blanc sur `copper` **3,38**.
+
+**Règles qui en découlent**
+
+- Le bouton principal porte un **texte sombre** sur cuivre (5,24:1), jamais du blanc (3,38:1, insuffisant).
+- Le texte cuivre utilise `copperLight` (≥ 6,88:1), pas `copper`.
+- `textTertiary` est réservé aux petits libellés sur `background` ou `surface` (≥ 4,86:1). Sur `surfaceElevated` (4,44:1), il ne sert qu'aux textes ≥ 18 px ou en graisse 600 et plus.
+- `copperMuted` et `border` ne portent jamais d'information seuls.
+
+### 2.3 Distinctions obligatoires
+
+- **Critique ≠ cuivre** : l'erreur est rouge `#EC5F55`, toujours accompagnée d'un pictogramme triangle et d'un texte. Le cuivre ne signale jamais une alerte.
+- **Simulation ≠ tout le reste** : le violet n'est utilisé que pour l'indicateur et l'étiquette « Simulé ».
+- **Bleu** : uniquement `info`, jamais pour la navigation ou l'élément actif.
+
+## 3. Typographie
+
+**Police** : Inter, version variable, licence SIL Open Font License 1.1, embarquée hors ligne (`@fontsource-variable/inter`). Chiffres tabulaires (`tabular-nums`) pour toutes les valeurs.
+
+| Style | Taille / graisse | Interlettrage | Usage |
+|---|---|---|---|
+| `hero` | 200 / 200 | −0,05 em | Vitesse en Conduite |
+| `display` | 96 / 250 (Accueil : 112 / 200) | −0,035 em | Heure |
+| `metric` | 40 / 300 (petit : 28) | −0,02 em | Valeurs secondaires |
+| `title` | 26 / 500 | −0,01 em | Titres de panneau |
+| `body` | 18 / 400 | 0 | Texte courant, libellés de bouton (600) |
+| `label` | 15 / 500 | 0 | Unités, lignes de tableau |
+| `caption` | 13,5 / 400 | 0 | Légendes, provenance, âge |
+| `overline` | 12 / 600, capitales | +0,14 em | Étiquettes de rubrique — **avec parcimonie** |
 
 Règles :
-- Le violet `simulated` n'est **jamais** utilisé pour autre chose.
-- Un état n'est jamais porté par la couleur seule : pastille + texte (« Connecté », « Erreur »).
-- Thème sombre par défaut (usage nocturne, moins d'éblouissement) ; clair et « auto » disponibles.
 
-## 3. Typographie (provisoire)
+- Unité toujours séparée et plus discrète que la valeur (`label`, `textSecondary`).
+- Pas de texte de contenu sous 13,5 px. Le 12 px est réservé aux capitales espacées.
+- Les capitales espacées étiquettent une valeur ; elles ne forment jamais de phrase.
 
-Pile système : **Roboto** (présente sur Android), puis Inter, Segoe UI, polices système. La police définitive devra avoir une licence compatible avec l'embarquement hors ligne (voir `references/LICENSES.md`).
+## 4. Espacement, formes, gabarit
 
-| Style | Taille (px) | Graisse | Usage |
-|---|---|---|---|
-| `display` | 88 | 200 | Horloge d'accueil |
-| `hero` | 68 | 300 | Vitesse |
-| `metric` | 34 | 400 | Valeurs des tuiles |
-| `title` | 24 | 500 | Titres d'écran |
-| `subtitle` | 19 | 500 | Titres de section |
-| `body` | 17 | 400 | Texte courant |
-| `label` | 15 | 500 | Libellés, boutons |
-| `caption` | 13,5 | 400 | Mentions secondaires |
-| `overline` | 12,5 | 600, capitales, espacé | En-têtes de cartes |
-
-Chiffres tabulaires (`font-variant-numeric: tabular-nums`, classe `.p-num`) pour les valeurs qui changent, afin qu'elles ne « sautent » pas.
-
-## 4. Espacement, rayons, mise en page
-
-- Espacements (base 4) : 4, 8, 12, 16, 24, 32, 48 px.
-- Rayons : 10, 16, 22 px ; pilule pour les badges.
-- Mise en page de référence **1024 × 600** (hypothèse à confirmer) : barre d'état 52 px, rail de navigation 104 px à gauche (côté conducteur pour une conduite à gauche), marges 24 px, gouttières 16 px. Testée aussi en 1280 × 720.
-- Échelle d'interface réglable : 90 %, 100 %, 110 %, 125 % (toutes les tailles sont en `rem`).
-
-## 5. Interaction
-
-| Élément | Règle |
+| Jeton | Valeurs |
 |---|---|
-| Cible tactile minimale | 64 × 64 px (vérifiée automatiquement par les tests de bout en bout sur chaque écran) |
-| Action principale | 76 px de haut |
-| Retour tactile | Changement de fond immédiat à l'appui, pas d'effet d'ondulation |
-| Focus clavier | Contour visible `focus` (utile avec les commandes au volant si elles émulent des touches — à vérifier) |
-| Actions destructrices | Toujours confirmées dans une boîte de dialogue explicite (« Supprimer tout l'historique ? ») |
+| Espacement | 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 px |
+| Rayons | 8 (petit), 14 (boutons, tuiles, carte du trajet), 20 (grand, rare), pilule |
+| Cibles tactiles | **64 px minimum**, 76 px pour l'action principale d'un écran |
+| Gabarit de référence | 1024 × 600 (paysage) : barre d'état 44 px, dock 84 px, marge latérale 40 px |
 
-## 6. Mouvement
+Formes : rayons modérés et constants. Les séparations se font par **filets** (`hairline`) et par alignement. Une surface (`surface`) ne regroupe que des éléments réellement liés (tuile d'application, ligne sélectionnée).
 
-| Durée | Valeur | Usage |
+## 5. Pictogrammes
+
+Dessinés pour Polo OS (`mockup/ui/icons.tsx`) : grille 24, trait 1,75 px, extrémités arrondies, sans remplissage. Pas d'icônes de marques. Les applications externes affichent leur **icône réelle** lue sur l'appareil (greffon `AppLauncher`, D-02). Dans la maquette, des pictogrammes neutres les remplacent.
+
+## 6. États des données (D-10)
+
+| État | Valeur | Annotation |
 |---|---|---|
-| `fast` | 120 ms | Appui, survol |
-| `base` | 200 ms | Apparition d'élément |
-| `slow` | 320 ms | Changement d'écran |
-| `boot` | 1 400 ms | Animation de démarrage (complète ; « courte » ou « aucune » au choix) |
+| Réel, frais | `textPrimary` | Provenance sur une ligne discrète (« GPS de l'autoradio · ±4 m · il y a 0,3 s ») ; pastille `success` |
+| Réel, ancien | `textSecondary` | Âge en `warning` (« il y a 14 s ») |
+| Simulé | `textPrimary` | **Un seul** indicateur « SIMULATION » au centre de la barre d'état ; icône de liaison en violet ; « Simulé » dans la colonne Source de Diagnostic ; étiquette par élément seulement dans les listes mixtes (Trajets) |
+| Indisponible | « — » en `textTertiary` | Raison en légende (« OBD non connecté », « Non supporté ») |
+| Erreur | « — » | Pictogramme triangle et raison en `error` (« Réponse invalide ») |
 
-Toutes les durées passent à 0 avec *Réduire les animations* ou la préférence système `prefers-reduced-motion`.
+États des ouvrants (vue de dessus, D-07) :
+
+| État | Représentation |
+|---|---|
+| Ouvert | Porte pivotée, trait `copperLight` épais avec un halo cuivre très léger, libellé `copperLight` |
+| Fermé | Trait gris `#56606B` sur l'arête |
+| Inconnu | Trait pointillé `textTertiary` et « ? » |
+| Indisponible | Vue entière atténuée (opacité 0,45), message expliquant l'absence de source |
+| Simulé | Indicateur global de la barre d'état + source « Simulation » dans le panneau |
 
 ## 7. Composants
 
-Définis dans `src/ui/components/primitives.tsx` :
-
-| Composant | Rôle |
+| Composant | Spécification |
 |---|---|
-| `Button` | Primaire / secondaire / discret / danger ; tailles md (64 px) et lg (76 px) |
-| `Card` | Conteneur avec en-tête (icône + titre en capitales) |
-| `StatusPill`, `StatusDot` | État d'une source : pastille colorée + libellé |
-| `ProvenanceBadge` | Badge « SIM » / « EST. » (ou « Simulation » / « Estimation » en version longue) ; rien pour une mesure |
-| `SourceChip` | Origine d'une valeur (GPS, calculateur) |
-| `ValueTile` | Valeur + unité + source + âge ; état « indisponible » avec raison |
-| `Segmented`, `Toggle`, `Stepper` | Réglages à grandes cibles |
-| `Notice`, `EmptyState`, `ConfirmDialog`, `Tabs`, `KeyValue` | Messages, états vides, confirmations, onglets, listes de valeurs |
+| Barre d'état (44 px) | À gauche, le titre de l'écran en capitales espacées (Accueil : « POLO OS »). Au centre, l'indicateur « Simulation » si actif. À droite, les icônes GPS et OBD (secondaire = actif, tertiaire atténué = absent, violet = simulé), puis l'heure (masquée sur l'Accueil, qui l'affiche en grand). |
+| Dock (84 px) | 7 entrées en 3 groupes séparés par un filet vertical `border`. Icône 26 px et libellé 13,5 px. Actif : trait cuivre de 2 × 32 px en haut, icône `copperLight`, libellé `textPrimary`. Applications externes : flèche ↗ de 12 px après le libellé. |
+| Bouton principal | Fond `copper` avec léger dégradé vertical et reflet interne de 1 px ; texte `textOnCopper` 18/600 ; 76 px de haut. **Un seul par écran.** |
+| Bouton secondaire | Fond `surfaceElevated`, texte `textPrimary`, 64 px (48 px en version compacte, hors conduite). |
+| Bouton discret | Texte `textSecondary`, sans fond. |
+| Valeur (`Metric`) | Étiquette en capitales, valeur `metric`, unité, note d'état ; filet bas. |
+| Échelle graduée | Graduation tous les 10, libellé tous les 20 ; remplissage cuivre (`copperMuted` vers `copper`) jusqu'à la valeur, aiguille `textPrimary` de 2 px. |
+| Ligne d'horizon | Filet cuivre estompé aux extrémités, graduations fines (16 px) et majeures (80 px) masquées en dégradé. Signature de l'Accueil et du démarrage. |
+| Légende à filet | Libellé d'état et position, relié à l'élément par un filet `border` de 1 px. |
+| Tableau (Diagnostic) | Lignes de 37 px, filets, valeurs alignées à droite en chiffres tabulaires, colonnes Source et Âge en légende. |
+| Ligne de liste | 76 px ; sélection = fond `surface` et trait cuivre de 3 px à gauche. |
+| Tuile d'application | `surface`, rayon 14, 148 px ; pictogramme dans un disque `surfaceElevated` ; nom 18/500, rôle en légende ; atténuée si absente. |
+| Interrupteur | Cible 76 × 64 ; piste 60 × 34 (`border`, ou `copper` si activé). |
+| Sélecteur segmenté | Fond `surface` ; segment actif `surfaceElevated` avec texte `copperLight` et trait cuivre bas de 2 px. |
+| Toast | `surfaceElevated`, rayon 12, au-dessus du dock, 2,6 s. |
 
-Icônes : jeu original dessiné pour Polo OS (grille 24, trait 1,75), `src/ui/components/Icon.tsx`. Aucune icône copiée d'une interface protégée.
+## 8. Lumière et matières
 
-## 8. Marque provisoire
+- **Une** source chaude localisée par écran au maximum : flaque cuivre sous la voiture (Accueil), halo d'une porte ouverte (Véhicule).
+- Reflets métalliques **sur la voiture uniquement** : filet de lumière cuivre le long du capot et du pavillon, reflet d'épaule, balayage lumineux au démarrage.
+- Pas de flou d'arrière-plan, pas de verre dépoli, pas d'ombre portée sur les éléments d'interface (le toast excepté).
 
-- Écran de démarrage : mot-symbole « POLO OS » en capitales espacées, graisse légère.
-- Icône d'application : cadran ouvert et aiguille (formes géométriques simples, `android/.../ic_launcher_foreground.xml` et `public/favicon.svg`).
-- **Ni l'un ni l'autre n'est définitif.** Aucun logo ni élément graphique de constructeur automobile n'est utilisé.
+## 9. Ce que le système interdit
 
-## 9. Évolution
-
-1. Collecter et annoter des références (`references/`).
-2. Consigner chaque choix dans `references/DECISIONS.md`.
-3. Modifier `tokens.ts` ; les tests de contraste doivent rester verts.
-4. Mettre à jour ce document.
+- Le cuivre sur tous les boutons, textes ou bordures.
+- Plusieurs boutons principaux dans un écran.
+- Les badges « SIM » répétés sur chaque valeur.
+- Un zéro affiché à la place d'une donnée absente.
+- Une couleur d'alerte sans texte ni pictogramme.
+- Des cartes imbriquées ou une bordure autour de chaque élément.

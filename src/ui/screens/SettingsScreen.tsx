@@ -9,14 +9,16 @@ import { Icon } from '../components/Icon';
 import { Button, Card, ConfirmDialog, KeyValue, Notice, Segmented, SettingRow, Stepper, Toggle } from '../components/primitives';
 import { fileStamp } from '../format';
 import { navigate, useKernel, useStore } from '../hooks';
+import { HeadUnitTestsSection } from './HeadUnitTests';
 
-type Section = 'affichage' | 'sources' | 'trajets' | 'alertes' | 'a-propos';
+type Section = 'affichage' | 'sources' | 'trajets' | 'alertes' | 'tests' | 'a-propos';
 
 const SECTIONS: { id: Section; label: string; icon: IconName }[] = [
   { id: 'affichage', label: 'Affichage', icon: 'sliders' },
   { id: 'sources', label: 'Sources', icon: 'port' },
   { id: 'trajets', label: 'Trajets et confidentialité', icon: 'route' },
   { id: 'alertes', label: 'Alertes', icon: 'alert' },
+  { id: 'tests', label: 'Tests autoradio', icon: 'flask' },
   { id: 'a-propos', label: 'À propos', icon: 'info' },
 ];
 
@@ -40,6 +42,7 @@ export function SettingsScreen({ section }: { section?: string | undefined }) {
         {current === 'sources' ? <SourcesSection /> : null}
         {current === 'trajets' ? <TripsSection /> : null}
         {current === 'alertes' ? <AlertsSection /> : null}
+        {current === 'tests' ? <HeadUnitTestsSection /> : null}
         {current === 'a-propos' ? <AboutSection /> : null}
       </div>
     </div>

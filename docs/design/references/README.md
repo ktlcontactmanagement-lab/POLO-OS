@@ -2,7 +2,7 @@
 
 Dossier de travail de la phase de références décrite dans `../REFERENCE_BRIEF.md`.
 
-**État actuel : vide.** Aucune référence n'a été collectée ni validée.
+**État actuel** : une référence étudiée (ARUI, `home/`), d'après une capture fournie par l'utilisateur ; image non stockée. Aucune référence validée comme modèle.
 
 | Dossier | Écran |
 |---|---|

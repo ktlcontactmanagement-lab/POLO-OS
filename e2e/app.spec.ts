@@ -69,11 +69,16 @@ test.describe('Démarrage et navigation', () => {
       await expect(page.getByTestId(screen)).toBeVisible();
       await auditTouchTargets(page, screen);
     }
-    for (const section of ['affichage', 'sources', 'trajets', 'alertes', 'a-propos']) {
+    for (const section of ['affichage', 'sources', 'trajets', 'alertes', 'tests', 'a-propos']) {
       await page.getByTestId(`settings-nav-${section}`).click();
       await expect(page.getByTestId(`settings-section-${section}`)).toBeVisible();
       await auditTouchTargets(page, `réglages/${section}`);
     }
+    // Hors Android, l'outil de test l'indique au lieu d'inventer des valeurs.
+    await page.getByTestId('settings-nav-tests').click();
+    await expect(page.getByTestId('headunit-tests-unavailable')).toBeVisible();
+    await expect(page.getByTestId('poc-waze-status')).toContainText('non vérifiable ici');
+    await expect(page.getByTestId('poc-launch-waze')).toBeDisabled();
     for (const tab of ['systeme', 'journal', 'vehicule']) {
       await page.goto(`/?demo=1#/diagnostic/${tab}`);
       await skipBoot(page);

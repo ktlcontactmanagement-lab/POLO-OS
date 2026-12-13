@@ -1,6 +1,17 @@
 # Feuille de route
 
-## État actuel — MVP 0.1.0
+## Direction « Copper Edition » (décembre 2026)
+
+| Phase | État |
+|---|---|
+| 1. Audit (`design/PROJECT_AUDIT.md`, `design/ARCHITECTURE_DECISIONS.md`) | Fait |
+| 2. Direction artistique (`design/DESIGN_SYSTEM.md`, `design/SCREEN_CONCEPTS.md`, `design/ANIMATION_GUIDELINES.md`) | Fait, **en attente de validation** |
+| 3. Maquette isolée (`mockup/`, captures `design/mockups/`) | Faite, **en attente de validation** |
+| 4. Preuves de concept matérielles (`design/POC_PLAN.md`) | Plan écrit ; outil intégré à la 0.2.0 (Réglages › Tests autoradio) ; **aucun test réalisé sur l'autoradio** |
+| 5. Intégration progressive dans l'application | Après validation de la maquette et résultats des tests P-01, P-02, P-08 |
+| 6. Documentation et stabilisation | Continue |
+
+## État de l'application — 0.2.0 (fonctions de la 0.1.0 + outil de test)
 
 | Fonction | État |
 |---|---|
@@ -38,8 +49,8 @@
 - Exportation du journal technique pour analyser les incidents.
 
 ### 5. Phase de références design *(utilisateur + design)*
-- Collecter et annoter les références (`design/REFERENCE_BRIEF.md`).
-- Décider palette, police (licence compatible hors ligne), logo ; mettre à jour les jetons.
+- Direction Copper proposée (palette, Inter OFL, dock) : à valider (`design/REFERENCE_BRIEF.md`).
+- Photos de la Polo réelle pour caler le dessin vectoriel ; logo définitif.
 
 ### 6. Fonctions suivantes *(à prioriser ensemble)*
 - Statistiques de trajets (par semaine, par mois), carte hors ligne du tracé (tuiles locales, licence à vérifier).

@@ -1,44 +1,51 @@
-# Brief de recherche de références UX/UI — OEM Premium
+# Brief de références — « Dynamic Premium / Copper Edition »
 
-**Statut : aucune référence n'a encore été collectée ni validée.** Ce document décrit ce qu'il faut chercher et comment le consigner. Les dossiers de `references/` sont vides à dessein.
+*Remplace le brief « OEM Premium », archivé dans `archive/REFERENCE_BRIEF_v0_oem.md`. Le journal des décisions est `references/DECISIONS.md`.*
 
-## 1. Direction retenue (définitive)
+## 1. Direction
 
-**A — OEM Premium** : l'interface doit donner l'impression d'avoir été conçue par un constructeur automobile haut de gamme, sobre et durable. Pas d'esthétique futuriste, « gaming », cyberpunk ou tableau de bord de course.
+**ANALOG HERITAGE. DIGITAL PRECISION.** Une expérience centrée sur la voiture, pas un tableau de bord générique. L'héritage analogique se lit dans les graduations, les filets fins et la lumière chaude ; la précision numérique dans les chiffres larges, les états de données explicites et une hiérarchie stricte.
 
-## 2. Ce que l'on cherche
+À éviter, conformément au brief :
 
-| Thème | Questions à éclairer |
+- interface sombre générique à cartes arrondies ;
+- copie des interfaces Audi, Mercedes, BMW ou Volvo ;
+- halos permanents, néon, verre généralisé ;
+- cartes imbriquées, bordures autour de chaque élément, badges d'état répétés ;
+- aspect tableau de bord SaaS, science-fiction ou jeu vidéo ;
+- texte trop petit.
+
+## 2. Références étudiées
+
+| Référence | Source | Accès | Fiche |
+|---|---|---|---|
+| « HMI conceptual design », auteur ARUI (Dribbble, n° 26694722) | https://dribbble.com/shots/26694722-HMI-conceptual-design | La page n'a pas pu être lue automatiquement (réponse vide du site). Elle a été étudiée **uniquement d'après une capture d'écran fournie par l'utilisateur** le 13/12/2026. | `references/home/2026-12-13-arui-hmi-conceptual-design.md` |
+
+**Aucune autre référence visuelle n'a été consultée.** Toute référence future doit suivre les règles du §4.
+
+## 3. Ce que la direction Copper retient et transforme
+
+| Idée observée (ARUI) | Traitement dans Polo OS |
 |---|---|
-| Hiérarchie | Comment les systèmes d'origine rendent-ils une seule information dominante par zone ? |
-| Typographie | Graisses, tailles et chiffres utilisés pour la vitesse, l'heure, les valeurs secondaires. |
-| Couleur | Fonds sombres, nombre d'accents, couleurs d'état ; mode nuit. |
-| Densité | Combien d'éléments par écran sur un écran de 7 à 10 pouces ? |
-| Navigation | Rail latéral, barre inférieure, accueil à tuiles : avantages en conduite. |
-| États | Représentation d'une source absente, d'une connexion en cours, d'une alerte. |
-| Mouvement | Durées et natures des transitions acceptables en voiture. |
-| Accessibilité | Taille des cibles, contraste en plein soleil. |
+| La voiture est le héros de l'accueil, posée dans un « studio » sombre | Profil de la Polo 9N en scène à droite, posée sur une **ligne d'horizon graduée** (signature analogique) avec une flaque de lumière cuivre |
+| Grande heure en chiffres fins, beaucoup d'espace négatif | Heure en Inter 200, colonne de contexte à gauche séparée par des filets, sans cartes |
+| Dock inférieur persistant | Dock en trois groupes : écrans Polo OS, applications externes (↗), Applications |
+| Rendu photoréaliste en 3/4 avant | Hors de portée sans modèle 3D sous licence. La V1 utilise un profil vectoriel ; la V2 (vidéo précalculée) dépend d'une licence (`ARCHITECTURE_DECISIONS.md` D-08) |
+| Boutons ronds flottants sur la voiture (climatisation, verrouillage) | **Rejeté.** Ce sont des commandes physiques, interdites dans cette version. La vue Véhicule n'affiche que des **états**, avec légendes et filets |
+| Mini-lecteur multimédia dans le dock | **Reporté.** Il exige l'accès aux sessions multimédia (consentement) ; aucun lecteur factice n'est affiché |
+| Palette bleu nuit | Remplacée par le graphite et le cuivre du brief ; le bleu est réservé à l'information secondaire |
+| Sélecteur de rapport P R N D | **Rejeté** : donnée non disponible sur cette voiture (boîte manuelle probable, aucune source) |
 
-## 3. Écrans concernés
+## 4. Règles (inchangées)
 
-Un dossier par écran dans `references/` : `boot`, `home`, `dashboard`, `trips`, `diagnostics`, `settings`, `alerts`, `components`.
+1. **Ne jamais inventer** une référence, une URL, une consultation ou une validation.
+2. Une référence est une **inspiration**, jamais un modèle : aucun logo, icône, police propriétaire ni mise en page reconnaissable n'est repris.
+3. Chaque référence a sa fiche (`references/TEMPLATE.md`) : source, date, droits, ce qu'on retient, ce qu'on rejette.
+4. Les images dont les droits sont incertains restent **hors du dépôt**. C'est le cas de la capture ARUI : elle n'est pas stockée.
+5. Une référence n'est « validée » qu'avec l'accord explicite de l'utilisateur, consigné dans `references/DECISIONS.md`.
 
-## 4. Sources acceptables
+## 5. Références encore utiles (à fournir par l'utilisateur)
 
-- Captures **faites par l'utilisateur** sur des véhicules ou systèmes réels (en notant le modèle et l'année).
-- Pages publiques des constructeurs, guides d'interface publiés (en conservant l'URL et la date de consultation).
-- Recommandations publiques d'ergonomie automobile (par exemple les lignes directrices de conception pour la voiture publiées par les plateformes mobiles), citées avec leur URL.
-
-## 5. Règles
-
-1. **Ne jamais inventer** une référence, une URL ou une validation.
-2. Une référence est une **inspiration**, jamais un modèle à copier : aucun élément protégé (logo, icône, police propriétaire, mise en page reconnaissable) n'est repris.
-3. Chaque fichier ajouté est accompagné de sa fiche (`references/TEMPLATE.md`) : source, date, licence ou statut de droits, ce qu'on en retient, ce qu'on rejette.
-4. Une référence n'est « validée » que lorsque l'utilisateur l'a explicitement approuvée ; la décision est consignée dans `references/DECISIONS.md` avec sa date.
-5. Les images dont le statut de droits est incertain restent **hors du dépôt public** (dossier local ou privé).
-
-## 6. Résultat attendu de la phase
-
-- 3 à 6 références annotées par écran principal (accueil, conduite, diagnostic).
-- Une décision par sujet ouvert : palette finale, police finale, logo, style d'icônes.
-- Mise à jour de `src/ui/theme/tokens.ts` et de `DESIGN_SYSTEM.md`.
+- **Photos de la Polo réelle** : profil droit, 3/4 avant, arrière, à hauteur des roues. Elles servent à caler le dessin vectoriel (porte-à-faux, ligne de vitrage, feux) et à vérifier 3 ou 5 portes et la teinte.
+- **Photo de l'écran de l'autoradio allumé**, en plein jour et de nuit : rendu réel des noirs et du cuivre, reflets.
+- **Captures de l'interface du fabricant** (accueil, téléphone, réglages) : ce qui existe déjà et ce que Polo OS ne doit pas dupliquer.

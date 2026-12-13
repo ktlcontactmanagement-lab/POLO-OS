@@ -1,8 +1,33 @@
-# Rapport de tests — version 0.1.0
+# Rapport de tests
+
+## Version 0.2.0 — 13 décembre 2026 (direction Copper, outil de test autoradio)
+
+*Mêmes conditions que ci-dessous : conteneur Linux, aucun autoradio, adaptateur ni véhicule.*
+
+| Vérification | Commande | Résultat |
+|---|---|---|
+| Typage TypeScript strict (application, tests, maquette) | `npm run typecheck` | ✅ aucune erreur |
+| Tests unitaires | `npm test` | ✅ **108 / 108** (9 fichiers ; +4 pour le greffon `AppLauncher` : indisponible hors Android, validation des noms de paquet, chronomètre de retour) |
+| Tests de bout en bout | `npm run test:e2e` | ✅ **19 réussis**, 1 ignoré volontairement. Ajout : la section « Tests autoradio » s'affiche, indique « non vérifiable ici » hors Android, bouton de lancement désactivé, cibles ≥ 64 px |
+| Build de l'application | `npm run build` | ✅ ; **aucun code de la maquette** dans `dist/` (recherche de `PoloSide`, `Copper Edition`, `mockup` : aucun résultat) |
+| Build de la maquette | `npm run mockup:build` | ✅ JS 61,5 Ko (21,4 Ko gzip), CSS 26,2 Ko, police Inter (sous-ensembles woff2) |
+| Maquette : 13 vues capturées (2 scénarios, démarrage figé, planche de jetons) | script Playwright | ✅ aucune erreur ni avertissement console ; captures dans `design/mockups/` |
+| Maquette : interactions | script Playwright | ✅ lancement simulé de Waze (message), bascule de scénario (URL mise à jour), fin du démarrage (voile retiré après 3,6 s) |
+| APK de debug 0.2.0 | `cap sync` + `./gradlew assembleDebug` | ✅ APK 4,3 Mo, `fr.poloos.app` 0.2.0 (code 2) |
+| Signature | `apksigner verify --print-certs` | ✅ même certificat que la 0.1.0 (SHA-256 `637713dd…2aba`) : mise à jour sans perte de données |
+| Permissions | `aapt2 dump badging` | ✅ **identiques à la 0.1.0** : `INTERNET`, localisation approximative et précise, `WRITE_EXTERNAL_STORAGE` (≤ Android 9), plus deux entrées ajoutées par les bibliothèques et déjà présentes en 0.1.0 (`READ_EXTERNAL_STORAGE` implicite ≤ Android 9, permission interne `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`) |
+| Manifeste | `aapt2 dump xmltree` | ✅ bloc `<queries>` : paquet `com.waze`, intention MAIN/LAUNCHER |
+| Greffon natif | Recherche dans le `classes.dex` | ✅ `fr.poloos.app.AppLauncherPlugin` présent |
+
+**Non testé** : le greffon `AppLauncher` n'a **jamais été exécuté** (ni autoradio, ni émulateur dans cet environnement). La fluidité de la maquette n'a été observée que sur un processeur de bureau : elle ne préjuge pas des performances de l'autoradio (P-08).
+
+---
+
+## Version 0.1.0
 
 *Exécutions réelles du 13 décembre 2026, dans un conteneur Linux (4 cœurs) : Node 22.23.5, Chromium piloté par Playwright 1.63.0, OpenJDK 21.0.13, SDK Android 36. Aucun autoradio, adaptateur OBD ni véhicule n'était disponible.*
 
-## 1. Synthèse
+### 1. Synthèse
 
 | Vérification | Commande | Résultat |
 |---|---|---|
@@ -16,7 +41,7 @@
 | Mise à jour sans perte de données (Docker) | 2ᵉ build avec `--secret id=debug_keystore,…` | ✅ même certificat de signature (SHA-256 `637713dd…2aba`) que le 1ᵉʳ build |
 | Captures d'écran (1024×600) sur tous les écrans | script Playwright | ✅ aucune erreur console ; captures dans `docs/screenshots/` |
 
-## 2. Tests unitaires et d'intégration (Vitest)
+### 2. Tests unitaires et d'intégration (Vitest)
 
 | Fichier | Tests | Ce qui est vérifié |
 |---|---|---|
@@ -29,7 +54,7 @@
 | `kernel.test.ts` | 5 | Démarrage complet sans source simulée, repli signalé si IndexedDB échoue, mode démonstration sans modifier les réglages, trajet simulé de bout en bout, changement de source à chaud |
 | `design-tokens.test.ts` | 16 | Contrastes (texte principal ≥ 7:1, secondaire ≥ 4,5:1, états ≥ 3:1) dans les deux thèmes, violet « simulation » distinct des couleurs d'état, variables CSS, tailles de texte, cibles ≥ 64 px |
 
-## 3. Tests de bout en bout (Playwright, build de production)
+### 3. Tests de bout en bout (Playwright, build de production)
 
 Exécutés sur deux résolutions d'autoradio hypothétiques : **1024×600** et **1280×720**.
 
@@ -46,7 +71,7 @@ Exécutés sur deux résolutions d'autoradio hypothétiques : **1024×600** et *
 | Activation du simulateur OBD depuis les réglages | ✅ | ✅ |
 | Cycle complet de trajet : démarrer, 60 s simulées, arrêter, liste, détail, **persistance après rechargement**, export JSON (contenu vérifié), réimport (doublon détecté), suppression confirmée, réimport dans une base vide | ✅ | ignoré (parcours long, une seule résolution suffit) |
 
-## 4. APK Android
+### 4. APK Android
 
 | Propriété (lue avec `aapt2`) | Valeur |
 |---|---|
@@ -56,7 +81,7 @@ Exécutés sur deux résolutions d'autoradio hypothétiques : **1024×600** et *
 | Lanceur | Activité `MainActivity` en catégorie LAUNCHER uniquement (pas HOME) |
 | Signature | Clé de debug (non destinée à la publication) |
 
-## 5. Ce qui n'a PAS été testé
+### 5. Ce qui n'a PAS été testé
 
 | Élément | Raison | Où le vérifier |
 |---|---|---|
@@ -69,7 +94,7 @@ Exécutés sur deux résolutions d'autoradio hypothétiques : **1024×600** et *
 | Bouton « Navigation » (`geo:`) et export vers `Documents/PoloOS/` sur Android | Code natif non exécuté | `VEHICLE_CHECKLIST.md` |
 | Sélecteur de fichiers pour l'import sur Android | idem | idem |
 
-## 6. Anomalies trouvées pendant les tests, et corrigées
+### 6. Anomalies trouvées pendant les tests, et corrigées
 
 | Constat | Correction |
 |---|---|
@@ -82,11 +107,11 @@ Exécutés sur deux résolutions d'autoradio hypothétiques : **1024×600** et *
 | Cibles des contrôles segmentés à 56 px | Portées à 64 px ; contrôle automatique sur tous les écrans. |
 | Build Docker : une couche en cache contenait un mauvais certificat de proxy (spécifique à l'environnement de test) | Cache purgé, build reconstruit de zéro avec succès ; le Dockerfile précise qu'un seul certificat PEM est attendu. |
 
-## 7. Dépendances
+### 7. Dépendances
 
 `npm audit` : 5 vulnérabilités « modérées », toutes dans la chaîne d'outils de build (`@preact/preset-vite` → `vite-prerender-plugin` → `css-what`), pour une fonction de pré-rendu non utilisée. Aucune dans le code livré dans l'application. La correction proposée par npm rétrograderait `@preact/preset-vite` (changement majeur) : non appliquée, à réévaluer à la prochaine mise à jour.
 
-## 8. Reproduire
+### 8. Reproduire
 
 ```bash
 npm ci

@@ -52,6 +52,19 @@
     <!-- Export des trajets dans Documents/PoloOS sur Android 7 à 9 uniquement. -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 
+    <!--
+      Visibilité des paquets (Android 11 et plus) : nécessaire pour savoir si Waze est installé
+      et lister les applications lançables dans Réglages > Tests autoradio (docs/design/POC_PLAN.md).
+      Aucune permission QUERY_ALL_PACKAGES : seules les applications ayant une icône de lanceur sont visibles.
+    -->
+    <queries>
+        <package android:name="com.waze" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
     <!-- Aucun matériel n'est exigé : l'application s'installe même sans GPS. -->
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
     <uses-feature android:name="android.hardware.location.network" android:required="false" />

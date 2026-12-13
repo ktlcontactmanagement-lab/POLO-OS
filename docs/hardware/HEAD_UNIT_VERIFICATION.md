@@ -19,7 +19,7 @@ Objectif : identifier précisément l'autoradio et ses capacités **sans rien mo
 
 ## 2. Installation de l'APK de test
 
-1. Copier `polo-os-0.1.0-debug.apk` sur une clé USB.
+1. Copier l'APK de Polo OS (`polo-os-0.2.0-debug.apk` ou plus récent) sur une clé USB. La version 0.2.0 ajoute Réglages › Tests autoradio, qui affiche la fiche de l'appareil (Android, écran, WebView, GPS déclaré) : `design/POC_PLAN.md`.
 2. Autoriser l'installation depuis le gestionnaire de fichiers (« sources inconnues ») — réglage réversible.
 3. Ouvrir l'APK depuis le gestionnaire de fichiers et installer.
 4. Désinstallation à tout moment : Paramètres › Applications › Polo OS › Désinstaller. **Attention** : la désinstallation efface l'historique local des trajets ; exporter d'abord si nécessaire.

@@ -60,6 +60,8 @@ Format court : contexte, décision, conséquences. Une décision remplacée n'es
 
 **Conséquences** — L'utilisateur lance Polo OS comme une application, ou via l'éventuelle option de lancement automatique de l'autoradio.
 
+**Révision proposée (13/12/2026, non acceptée)** — `docs/design/ARCHITECTURE_DECISIONS.md` D-03 : option « écran d'accueil » désactivée par défaut, activée depuis les réglages par un `activity-alias` réversible, après le test P-02 (caméra de recul comprise) et la validation de l'utilisateur. Tant que ce n'est pas validé, la présente décision s'applique.
+
 ## ADR-007 — Stockage local IndexedDB, migrations additives uniquement
 
 **Statut** : acceptée.
@@ -89,3 +91,14 @@ Format court : contexte, décision, conséquences. Une décision remplacée n'es
 **Statut** : acceptée. Voir `docs/hardware/HARDWARE_PLAN.md`.
 
 **Décision** — Valider l'application sur l'autoradio existant avec un adaptateur OBD USB avant d'envisager un calculateur supplémentaire (option D), qui ne sera ajouté que pour un besoin mesuré que l'autoradio ne peut pas couvrir.
+
+## ADR-011 — Greffon natif de preuve de concept `AppLauncher`
+
+**Statut** : acceptée (version 0.2.0).
+
+**Contexte** — Les décisions D-02 à D-04 et D-01 (`docs/design/ARCHITECTURE_DECISIONS.md`) dépendent de tests sur l'autoradio. Il faut pouvoir les mener sans ordinateur ni `adb`.
+
+**Décision** — Un greffon Capacitor en Java (`AppLauncherPlugin`) expose quatre fonctions : fiche de l'appareil, présence d'un paquet, liste des applications lançables, lancement d'une application. Le manifeste déclare un bloc `<queries>` limité à Waze et aux activités de lanceur. Aucune permission ajoutée, aucun réglage système modifié, rien d'enregistré ni envoyé. L'interface est une section des Réglages, « Tests autoradio ».
+
+**Conséquences** — Code natif compilé et vérifié dans l'APK, mais **jamais exécuté sur l'autoradio** à la date de cette décision. Les fonctions servent ensuite de base au raccourci Waze du dock (D-02).
+

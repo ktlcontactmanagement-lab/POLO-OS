@@ -55,6 +55,26 @@ Sources anecdotiques (forums, blogs, FAQ de vendeurs), mais convergentes : les p
 - [Olimex](https://www.olimex.com/Products/RaspberryPi/RPi5-4GB/) (~113 €, en rupture)
 - [Klarna DE (comparateur)](https://www.klarna.com/de/shopping/pl/cl10012/3208761346/Single-Board-Computer/Raspberry-Pi-5-4GB/) (~139 €)
 
+## Polo 9N : dimensions et calculateurs (recherches du 13/12/2026)
+
+**Dimensions** (concordantes) : longueur 3 897 mm, largeur 1 650 mm, hauteur 1 465 mm, empattement 2 460 mm. Ce sont les seules cotes utilisées pour le dessin vectoriel de la maquette ; porte-à-faux, garde au sol et vitrages y sont **estimés**.
+
+- [auto-data.net — Volkswagen Polo IV (9N) 1.2i 12V 64 hp](https://www.auto-data.net/en/volkswagen-polo-iv-9n-1.2-i-12v-64hp-8440)
+- [CarsGuide — Volkswagen Polo 2005 dimensions](https://www.carsguide.com.au/volkswagen/polo/car-dimensions/2005)
+- [Wikipedia — Volkswagen Polo Mk4](https://wikipedia.com/wiki/Volkswagen_Polo_Mk4)
+- [carsized — Volkswagen Polo 2001 5-door hatchback](https://www.carsized.com/en/cars/volkswagen-polo-2001-5-door-hatchback/)
+- [Volkswagen Newsroom — Vehicle data Polo 4](https://www.volkswagen-newsroom.com/en/vehicle-data-polo-4-profile-19152)
+
+**Calculateurs et états des ouvrants** : le wiki Ross-Tech liste les adresses de la Polo 9N (notamment 09 Électronique centrale, 19 Passerelle CAN, 46 Système confort). Les pages consultées ne publient que du codage (« 4 portes », lève-vitres, déverrouillage du hayon), aucun bloc de mesure d'état des portes ; conclusion dans `design/PROJECT_AUDIT.md` §5.3.
+
+- [Ross-Tech Wiki — VW Polo (9N)](https://wiki.ross-tech.com/wiki/index.php/VW_Polo_(9N))
+- [Ross-Tech Wiki — VW Polo (9N) Central Electronics](https://wiki.ross-tech.com/wiki/index.php/VW_Polo_(9N)_Central_Electronics)
+- [Ross-Tech Wiki — VW Polo (9N) Comfort System](https://wiki.ross-tech.com/wiki/index.php/VW_Polo_(9N)_Comfort_System)
+
+## Référence visuelle
+
+- [Dribbble — « HMI conceptual design », ARUI](https://dribbble.com/shots/26694722-HMI-conceptual-design) : page non lisible automatiquement (réponse vide) ; étudiée uniquement d'après une capture fournie par l'utilisateur. Fiche : `design/references/home/2026-12-13-arui-hmi-conceptual-design.md`.
+
 ## Normes et formats utilisés dans le code
 
 Connaissances générales, non issues des recherches ci-dessus : SAE J1979 / ISO 15031-5 (modes et PID OBD-II), SAE J2012 (codes défaut), jeu de commandes ELM327, NMEA 0183 (trames RMC/GGA), GPX 1.1 (Topografix), IndexedDB (W3C). Les tables PID de `src/modules/obd/pids.ts` ne reprennent que des PID génériques normalisés et des libellés de défauts génériques ; aucune donnée propriétaire constructeur.

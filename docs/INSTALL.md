@@ -92,7 +92,7 @@ npm run android:build
 3. Alternative si le débogage USB ou sans fil est disponible : `adb install -r polo-os-debug.apk`.
 4. Au premier lancement : autoriser la localisation si l'on veut utiliser le GPS de l'autoradio.
 
-Mise à jour : réinstaller un APK plus récent signé avec la **même clé** ; les données sont conservées. En WSL2 natif, la clé `~/.android/debug.keystore` est réutilisée automatiquement ; avec Docker, voir § 4 option A. Un APK signé avec une autre clé oblige à désinstaller : **exporter les trajets avant**. L'APK de test fourni avec la version 0.1.0 est accompagné de sa clé de debug (`debug.keystore`, transmise à part, jamais versionnée) : la placer dans `out/` pour que vos builds Docker puissent le mettre à jour.
+Mise à jour : réinstaller un APK plus récent signé avec la **même clé** ; les données sont conservées. En WSL2 natif, la clé `~/.android/debug.keystore` est réutilisée automatiquement ; avec Docker, voir § 4 option A. Un APK signé avec une autre clé oblige à désinstaller : **exporter les trajets avant**. L'APK 0.2.0 est signé avec la même clé que la 0.1.0 et l'installe donc par-dessus sans perte de données. L'APK de test fourni avec la version 0.1.0 est accompagné de sa clé de debug (`debug.keystore`, transmise à part, jamais versionnée) : la placer dans `out/` pour que vos builds Docker puissent le mettre à jour.
 
 Désinstallation : Paramètres › Applications › Polo OS. Efface les données locales.
 
