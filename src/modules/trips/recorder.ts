@@ -111,10 +111,10 @@ export class TripRecorder {
   }
 
   /**
-   * Reprise après redémarrage : un trajet resté « en cours » est repris s'il est récent,
-   * sinon clôturé comme « interrompu » (aucune donnée supprimée).
+   * Reprise après redémarrage : un trajet resté « en cours » est repris s'il est récent et
+   * provient de la source active, sinon clôturé comme « interrompu » (aucune donnée supprimée).
    */
-  recover(): Promise<{ resumed: TripRecord | null; closed: TripRecord[] }> {
+  recover(activeSourceId: string | null = null): Promise<{ resumed: TripRecord | null; closed: TripRecord[] }> {
     return this.enqueue(async () => {
       const open = (await this.repo.findOpenTrips()).sort((a, b) => b.startedAt - a.startedAt);
       let resumed: TripRecord | null = null;
@@ -122,7 +122,10 @@ export class TripRecorder {
       const now = this.now();
       for (const trip of open) {
         const last = trip.lastFixAt ?? trip.startedAt;
-        if (!resumed && this.config.recording !== 'off' && now - last <= this.resumeWindowMs) {
+        // Reprise seulement si la même source de position est active : un trajet simulé
+        // n'est jamais prolongé par des positions réelles (et inversement).
+        const sameSource = activeSourceId !== null && trip.locationSourceId === activeSourceId;
+        if (!resumed && sameSource && this.config.recording !== 'off' && now - last <= this.resumeWindowMs) {
           const points = await this.repo.getPoints(trip.id);
           const lastPoint = points[points.length - 1];
           this.nextSeq = lastPoint ? lastPoint.seq + 1 : 0;

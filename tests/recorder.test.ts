@@ -179,7 +179,7 @@ describe('TripRecorder — reprise et robustesse', () => {
     // « Crash » : on abandonne l'instance sans arrêter le trajet.
     const second = await setup(MANUAL, repo);
     second.clock.set(fixes[29]!.timestamp + 60_000);
-    const { resumed, closed } = await second.recorder.recover();
+    const { resumed, closed } = await second.recorder.recover('test-gps');
     expect(resumed?.id).toBe(trip.id);
     expect(closed).toHaveLength(0);
     await second.feed(straightLine(10, { start: fixes[29]!.timestamp + 61_000 }).map((f) => ({ ...f, lat: f.lat + 0.003 })));
@@ -190,13 +190,25 @@ describe('TripRecorder — reprise et robustesse', () => {
     expect(pts.length).toBe(40);
   });
 
+  it('ne reprend jamais un trajet si la source active a changé (ex. simulé → réel)', async () => {
+    const repo = new MemoryTripRepository();
+    const simTrip = makeTrip({ status: 'recording', endedAt: null, provenance: 'simulated', locationSourceId: 'simulated-route', lastFixAt: 1_700_000_000_000, endReason: null });
+    await repo.saveTrip(simTrip);
+    const { recorder, clock } = await setup(MANUAL, repo);
+    clock.set(1_700_000_000_000 + 30_000);
+    const { resumed, closed } = await recorder.recover('device-geolocation');
+    expect(resumed).toBeNull();
+    expect(closed.map((t) => t.id)).toEqual([simTrip.id]);
+    expect(recorder.active).toBeNull();
+  });
+
   it('clôture comme « interrompu » un trajet ancien sans rien supprimer', async () => {
     const repo = new MemoryTripRepository();
     const open = makeTrip({ status: 'recording', endedAt: null, lastFixAt: 1_700_000_000_000, endReason: null });
     await repo.saveTrip(open);
     const { recorder, clock } = await setup(MANUAL, repo);
     clock.set(1_700_000_000_000 + 3 * 3600_000);
-    const { resumed, closed } = await recorder.recover();
+    const { resumed, closed } = await recorder.recover('test-gps');
     expect(resumed).toBeNull();
     expect(closed.map((t) => t.id)).toEqual([open.id]);
     const stored = (await repo.getTrip(open.id))!;

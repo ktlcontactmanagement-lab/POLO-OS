@@ -4,11 +4,14 @@ import { ObdService } from '../modules/obd/obdService';
 import type { KeyValueStore } from '../modules/storage/keyValue';
 import { TripRecorder } from '../modules/trips/recorder';
 import { MemoryTripRepository, type TripRepository } from '../modules/trips/repository';
+import { buildGpx, buildJsonExport, importJson, type ImportResult } from '../modules/trips/exchange';
+import type { TripRecord } from '../modules/trips/model';
 import { VehicleDataService } from '../modules/vehicle/vehicleData';
 import type { Platform } from '../platform/platform';
 import { Logger, errorMessage } from './logger';
 import { SettingsService, type LocationSourceSetting, type ObdSourceSetting, type Settings } from './settings';
 import { Store } from './store';
+import { provenanceOf } from './types';
 
 /**
  * Noyau : compose les modules, les relie et orchestre le démarrage.
@@ -52,8 +55,8 @@ export interface KernelDeps {
 const BOOT_STEPS: BootStep[] = [
   { id: 'settings', label: 'Réglages', status: 'pending' },
   { id: 'storage', label: 'Stockage local', status: 'pending' },
-  { id: 'recovery', label: 'Historique des trajets', status: 'pending' },
   { id: 'location', label: 'Localisation', status: 'pending' },
+  { id: 'recovery', label: 'Historique des trajets', status: 'pending' },
   { id: 'obd', label: 'Diagnostic OBD-II', status: 'pending' },
 ];
 
@@ -136,10 +139,16 @@ export class PoloKernel {
     this.recorder.dispose();
     this.recorder = new TripRecorder({ repo: this.repo, log: this.logger.scope('trips'), now: this.now });
 
+    // La localisation démarre avant la reprise : un trajet n'est repris que si sa source
+    // de position est celle qui est active.
+    this.step('location', 'running');
+    this.location.apply(this.sources.get().location);
+    this.step('location', this.location.state.get().status.state === 'unavailable' ? 'failed' : 'done');
+
     this.step('recovery', 'running');
     try {
       await this.recorder.configure(this.settings.get().trips);
-      const { resumed, closed } = await this.recorder.recover();
+      const { resumed, closed } = await this.recorder.recover(this.location.activeSource?.id ?? null);
       this.step('recovery', 'done', resumed ? 'Trajet repris' : closed.length ? `${closed.length} trajet(s) clôturé(s)` : undefined);
     } catch (e) {
       this.step('recovery', 'failed', errorMessage(e));
@@ -153,11 +162,12 @@ export class PoloKernel {
         this.recorder.handleFix(fix).catch((e: unknown) => log.error('Traitement de position', errorMessage(e)));
       }),
       this.settings.store.subscribe((next, prev) => this.onSettingsChanged(next, prev)),
+      // La tension mesurée par l'adaptateur rejoint les données véhicule (alertes, tableau de bord).
+      this.obd.state.subscribe((next, prev) => {
+        const v = next.adapter.voltage;
+        if (v && v !== prev.adapter.voltage) this.vehicle.ingest('adapterVoltage', v);
+      }),
     );
-
-    this.step('location', 'running');
-    this.location.apply(this.sources.get().location);
-    this.step('location', this.location.state.get().status.state === 'unavailable' ? 'failed' : 'done');
 
     this.step('obd', 'running');
     const s = this.settings.get().sources;
@@ -206,6 +216,64 @@ export class PoloKernel {
       () => document.removeEventListener('visibilitychange', onVisibility),
       () => window.removeEventListener('pagehide', flush),
     );
+  }
+
+  // --- Actions de haut niveau utilisées par l'interface --------------------------
+
+  /** Raison pour laquelle un trajet ne peut pas être démarré, ou `null`. */
+  tripStartBlocker(): string | null {
+    if (this.settings.get().trips.recording === 'off') return 'Enregistrement des trajets désactivé';
+    const source = this.location.activeSource;
+    if (!source) return 'Aucune source de localisation active';
+    const state = this.location.state.get().status;
+    if (state.state === 'error') return `Localisation en erreur : ${state.detail ?? 'inconnue'}`;
+    return null;
+  }
+
+  async startTrip(): Promise<TripRecord> {
+    const blocker = this.tripStartBlocker();
+    const source = this.location.activeSource;
+    if (blocker || !source) throw new Error(blocker ?? 'Aucune source de localisation');
+    return this.recorder.start({ provenance: provenanceOf(source.kind), sourceId: source.id });
+  }
+
+  stopTrip(): Promise<TripRecord | null> {
+    return this.recorder.stop('manual');
+  }
+
+  /** Exporte des trajets et retourne l'emplacement du fichier. */
+  async exportTrips(ids: readonly string[] | 'all', format: 'json' | 'gpx', fileStamp: string): Promise<string> {
+    await this.recorder.flush();
+    const bundle = await buildJsonExport(this.repo, ids, __APP_VERSION__, this.now());
+    if (bundle.trips.length === 0) throw new Error('Aucun trajet à exporter');
+    const base = `polo-os-trajets-${fileStamp}`;
+    const path =
+      format === 'json'
+        ? await this.platform.saveFile(`${base}.json`, 'application/json', JSON.stringify(bundle, null, 2))
+        : await this.platform.saveFile(`${base}.gpx`, 'application/gpx+xml', buildGpx(bundle.trips, __APP_VERSION__, this.now()));
+    this.logger.log('info', 'trips', `Export ${format.toUpperCase()} : ${bundle.trips.length} trajet(s)`, path);
+    return path;
+  }
+
+  async importTrips(text: string): Promise<ImportResult> {
+    const result = await importJson(this.repo, text, this.now());
+    this.logger.log('info', 'trips', 'Import de trajets', result);
+    this.recorder.revision.set((r) => r + 1);
+    return result;
+  }
+
+  async deleteTrip(id: string): Promise<void> {
+    if (this.recorder.active?.id === id) throw new Error('Arrêtez le trajet en cours avant de le supprimer');
+    await this.repo.deleteTrip(id);
+    this.logger.log('info', 'trips', 'Trajet supprimé à la demande de l’utilisateur', { id });
+    this.recorder.revision.set((r) => r + 1);
+  }
+
+  async deleteAllTrips(): Promise<void> {
+    if (this.recorder.active) await this.recorder.stop('manual');
+    await this.repo.deleteAllTrips();
+    this.logger.log('warn', 'trips', 'Historique des trajets supprimé à la demande de l’utilisateur');
+    this.recorder.revision.set((r) => r + 1);
   }
 
   async shutdown(): Promise<void> {
