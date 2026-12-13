@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lancement Android < 12 : fond uni, identique au fond de l'application (aucun flash blanc). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/polo_background" />
+</layer-list>

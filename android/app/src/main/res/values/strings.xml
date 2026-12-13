@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Polo OS</string>
+    <string name="title_activity_main">Polo OS</string>
+    <string name="package_name">fr.poloos.app</string>
+    <string name="custom_url_scheme">fr.poloos.app</string>
+</resources>
