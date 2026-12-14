@@ -71,6 +71,16 @@ Sources anecdotiques (forums, blogs, FAQ de vendeurs), mais convergentes : les p
 - [Ross-Tech Wiki — VW Polo (9N) Central Electronics](https://wiki.ross-tech.com/wiki/index.php/VW_Polo_(9N)_Central_Electronics)
 - [Ross-Tech Wiki — VW Polo (9N) Comfort System](https://wiki.ross-tech.com/wiki/index.php/VW_Polo_(9N)_Comfort_System)
 
+## Modèle 3D de la Polo 9N (14/12/2026)
+
+Photos (domaine public, Rudolf Stricker, 2007) et outils utilisés pour l'ébauche du modèle 3D ; détail dans `design/3d/README.md`.
+
+- [Commons — Volkswagen Polo front.jpg](https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_front.jpg), [side.jpg](https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_side.jpg), [rear.jpg](https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_rear.jpg)
+- [Commons — Category:Volkswagen Polo IV](https://commons.wikimedia.org/wiki/Category:Volkswagen_Polo_IV) : autres candidates examinées, phase 2 (2005+) écartée
+- [TRELLIS (Microsoft) — dépôt GitHub](https://github.com/microsoft/TRELLIS), licence MIT ; [Space Hugging Face trellis-community/TRELLIS](https://huggingface.co/spaces/trellis-community/TRELLIS) (code de l'application lu pour connaître l'API : mode multi-images, algorithmes « stochastic » et « multidiffusion »)
+- [TripoSR — dépôt GitHub](https://github.com/VAST-AI-Research/TripoSR) et [poids stabilityai/TripoSR](https://huggingface.co/stabilityai/TripoSR), licence MIT (repli local essayé)
+- Hunyuan3D (Tencent) écarté : sa licence exclut le territoire de l'Union européenne (fiches des Spaces `tencent/Hunyuan3D-2` et `-2mv`)
+
 ## Référence visuelle
 
 - [Dribbble — « HMI conceptual design », ARUI](https://dribbble.com/shots/26694722-HMI-conceptual-design) : page non lisible automatiquement (réponse vide) ; étudiée uniquement d'après une capture fournie par l'utilisateur. Fiche : `design/references/home/2026-12-13-arui-hmi-conceptual-design.md`.

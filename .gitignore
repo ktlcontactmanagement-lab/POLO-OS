@@ -24,3 +24,9 @@ android/.idea/
 *.jks
 out/
 dist-mockup/
+
+# Outils modèle 3D (dépendances locales)
+.venv3d/
+tools/polo3d/render/node_modules/
+tools/polo3d/render/package.json
+tools/polo3d/render/package-lock.json

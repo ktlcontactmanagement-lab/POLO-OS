@@ -11,7 +11,7 @@
 | D-05 | Téléphonie : application native conservée | Proposée | Oui (P-03, P-04) |
 | D-06 | Audio : focus audio Android, aucun son par défaut | Proposée | Oui (P-05) |
 | D-07 | Interface « état des ouvrants » indépendante de la source | Proposée | Non |
-| D-08 | Représentation de la Polo : vectoriel, puis rendu précalculé | Proposée | Non (licence) |
+| D-08 | Représentation de la Polo : rendu précalculé d'un modèle 3D issu de photos (ébauche v1) | **Ébauche en validation** | Oui (P-08 : lecture vidéo) |
 | D-09 | Jetons Copper et police Inter | Proposée | Non |
 | D-10 | Cinq états de données, indicateur de simulation global | Proposée | Non |
 | D-11 | Maquette isolée avant refonte | **Appliquée** | Non |
@@ -128,7 +128,14 @@ interface BodyStateSnapshot {
 | V1 (maquette) | Profil et vue de dessus SVG dessinés à partir des dimensions publiées ; démarrage par tracé lumineux | Très faible (quelques chemins SVG, opacité et transformations) | Aucun |
 | V2 (option) | Vidéo de 3 à 4 s rendue depuis un modèle 3D de Polo 9N : vue 3/4 avant, éclairage cuivre | Décodage vidéo matériel, quelques centaines de Ko à ~1,5 Mo | **Modèle 3D sous licence compatible**, ou modélisation commandée ; rendu hors appareil |
 
-**Décision proposée** — V1 maintenant. V2 seulement après accord sur le budget et sur la licence du modèle. Aucun moteur 3D temps réel n'est embarqué. Format V2 étudié :
+**Révision (ébauche v1, en attente de validation)** — La silhouette vectorielle V1 a été jugée « pas fidèle » par l'utilisateur. À sa demande, la V2 a été avancée avec un modèle généré à partir de photos plutôt qu'acheté ou commandé :
+- 4 photos d'une même Polo 9N, en domaine public (Wikimedia Commons) ;
+- générateur open source TRELLIS (licence MIT) ;
+- rendus hors appareil : vidéo de démarrage de 2,8 s et image fixe de l'Accueil.
+
+Ce chemin lève la question de licence du modèle. Provenance, paramètres et limites : `docs/design/3d/README.md`. La maquette en tient compte. L'application n'est pas modifiée tant que l'ébauche n'est pas validée.
+
+*Texte initial :* V1 maintenant. V2 seulement après accord sur le budget et sur la licence du modèle. Aucun moteur 3D temps réel n'est embarqué. Format V2 étudié :
 
 - H.264 (profil Main), 1024×600 ou à la résolution réelle de l'écran, 30 images/s, sans piste audio ;
 - image finale identique à l'Accueil pour un enchaînement sans saut ;

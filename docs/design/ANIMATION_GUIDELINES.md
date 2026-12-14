@@ -20,7 +20,23 @@
 
 Courbes : `cubic-bezier(0.2, 0, 0, 1)` (standard), `cubic-bezier(0, 0, 0.2, 1)` (entrée). Aucun rebond.
 
-## 3. Séquence de démarrage (V1 vectorielle, 3,6 s)
+## 3. Séquence de démarrage
+
+### 3.1 V2 pré-rendue (ébauche v1, en validation — maquette)
+
+Modèle 3D de la Polo 9N généré à partir de photos (`docs/design/3d/README.md`). Le total reste de 3,6 s.
+
+| Temps | Élément | Technique | Coût attendu |
+|---|---|---|---|
+| 0,0–2,8 s | Vidéo pré-rendue : noir, contre-jour cuivre sur le toit (0–0,7 s), montée de la lumière et rotation de 26° vers le 3/4 avant (0,4–1,9 s), pose tenue | `<video>` H.264, 1520 × 606, 30 i/s, ~0,3 Mo | Décodage matériel attendu (**P-08**) |
+| 0,3–0,95 s | Ligne d'horizon cuivre qui s'étire | `transform: scaleX` | Faible |
+| 2,0–3,1 s | Mot « POLO OS » | `opacity`, `transform` | Faible |
+| 2,7–3,3 s | La Polo rejoint sa place sur l'Accueil : la dernière image de la vidéo est identique à l'image fixe de l'Accueil | `transform: translate + scale` | Faible |
+| 3,2–3,6 s | Le voile se retire | `opacity` | Faible |
+
+Captures figées : `mockups/01b-demarrage-3d-storyboard.png` (0,4 · 0,9 · 1,6 · 2,5 · 3,3 s). Elles sont obtenues en positionnant la vidéo sur l'instant voulu, sans retouche. Les règles ci-dessous (durée, interruption, lancement à froid seulement, réduction des animations, pas de son) s'appliquent sans changement. Avec la réduction des animations, l'image fixe s'affiche en fondu.
+
+### 3.2 V1 vectorielle (remplacée dans la maquette, conservée pour mémoire)
 
 | Temps | Élément | Propriété animée | Coût attendu |
 |---|---|---|---|
@@ -46,9 +62,9 @@ Règles du démarrage :
 - Réduction des animations : fondu de 0,3 s vers l'Accueil, sans tracé ni déplacement.
 - **Pas de son.**
 
-## 4. Option V2 : rendu précalculé (vidéo)
+## 4. Rendu précalculé (vidéo) : paramètres
 
-À n'engager qu'avec un modèle 3D de Polo 9N **sous licence compatible** (D-08).
+Le modèle 3D est désormais disponible sous forme d'ébauche (D-08, `docs/design/3d/README.md`). Les paramètres visés restent ceux-ci ; l'ébauche les respecte : H.264 Main, 30 i/s, 2,8 s, ~0,3 Mo, image fixe de repli.
 
 | Paramètre | Proposition | À vérifier |
 |---|---|---|

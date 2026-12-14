@@ -11,6 +11,8 @@ import { createContext } from 'preact';
 import { useContext } from 'preact/hooks';
 
 export type Scenario = 'sim' | 'real';
+/** Teinte du rendu 3D de la Polo : couleur des photos sources, ou graphite neutre (couleur réelle à confirmer). */
+export type Paint = 'photo' | 'graphite';
 export type ScreenId =
   | 'home'
   | 'drive'
@@ -25,6 +27,7 @@ export type DataState = 'fresh' | 'stale' | 'unavailable' | 'error';
 
 export interface MockupCtx {
   scenario: Scenario;
+  paint: Paint;
   go: (screen: ScreenId) => void;
   launch: (app: ExternalApp) => void;
 }
@@ -41,6 +44,7 @@ export const EXTERNAL_APPS: Record<ExternalApp, { name: string; role: string; pk
 
 export const Ctx = createContext<MockupCtx>({
   scenario: 'sim',
+  paint: 'photo',
   go: () => undefined,
   launch: () => undefined,
 });
