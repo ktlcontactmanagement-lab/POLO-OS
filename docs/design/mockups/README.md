@@ -11,7 +11,7 @@ Captures produites par le navigateur (Chromium piloté par Playwright) depuis la
 | `02c-accueil-3d-graphite.png` | Accueil, ébauche 3D, teinte « Graphite » | Simulation |
 | `03-conduite.png` | Conduite | Simulation |
 | `03b-conduite-sources-reelles.png` | Conduite | Sources réelles : GPS présent, OBD absent |
-| `04-vehicule-simulation.png` | Véhicule (ouvrants) | Simulation : une porte ouverte, hayon inconnu |
+| `04-vehicule-simulation.png` | Véhicule (ouvrants) | Simulation, vue de dessus **3 portes** (confirmé le 15/12/2026) : une porte ouverte, hayon inconnu |
 | `04b-vehicule-sources-reelles.png` | Véhicule (ouvrants) | Sources réelles : états indisponibles |
 | `05-diagnostic.png` | Diagnostic | Simulation |
 | `06-trajets.png` | Trajets | Simulation (un trajet simulé dans la liste) |

@@ -14,7 +14,7 @@ export interface PoloTopProps {
   states?: Partial<Record<OpeningId, OpeningState>>;
   /** Toute la vue est atténuée quand aucune source d'état n'existe. */
   unavailable?: boolean;
-  /** 5 portes (hypothèse par défaut) ou 3 portes. */
+  /** 3 portes (la Polo de l'utilisateur, confirmé le 15/12/2026 ; valeur par défaut) ou 5 portes. */
   doors?: 3 | 5;
   class?: string;
   style?: Record<string, string | number>;
@@ -25,19 +25,24 @@ const L = 3897;
 
 /** Repère du dessin (mm), exporté pour placer les légendes en HTML. */
 export const TOP_VIEWBOX = { x: -200, y: -1500, w: 4700, h: 3000 } as const;
-/** Point d'ancrage de chaque ouvrant (milieu de l'arête extérieure, mm). */
-export const OPENING_ANCHOR: Record<OpeningId, { x: number; y: number }> = {
-  frontRight: { x: 1663, y: -825 },
-  rearRight: { x: 2574, y: -825 },
-  frontLeft: { x: 1663, y: 825 },
-  rearLeft: { x: 2574, y: 825 },
-  tailgate: { x: 3890, y: 0 },
-};
-
 // Charnières et longueurs de portes (mm, estimées).
 const FRONT_DOOR = { hinge: 1176, end: 2150 };
 const REAR_DOOR = { hinge: 2158, end: 2990 };
 const FRONT_DOOR_3P = { hinge: 1176, end: 2560 };
+
+/** Ouvrants présents selon la carrosserie. */
+export const OPENINGS: Record<3 | 5, readonly OpeningId[]> = {
+  3: ['frontRight', 'frontLeft', 'tailgate'],
+  5: ['frontRight', 'rearRight', 'frontLeft', 'rearLeft', 'tailgate'],
+};
+
+/** Point d'ancrage d'un ouvrant (milieu de l'arête extérieure, mm). */
+export function openingAnchor(id: OpeningId, doors: 3 | 5 = 3): { x: number; y: number } {
+  if (id === 'tailgate') return { x: 3890, y: 0 };
+  const side = id === 'frontRight' || id === 'rearRight' ? -1 : 1;
+  const d = doors === 3 ? FRONT_DOOR_3P : id === 'frontRight' || id === 'frontLeft' ? FRONT_DOOR : REAR_DOOR;
+  return { x: (d.hinge + d.end) / 2, y: side * HALF_W };
+}
 
 const OUTLINE = [
   `M 150 ${-HALF_W + 40}`,
@@ -57,7 +62,8 @@ function doorLine(hinge: number, end: number, side: 1 | -1, open: boolean): stri
   const y = side * HALF_W;
   if (!open) return `M ${hinge} ${y} L ${end} ${y}`;
   const len = end - hinge;
-  const a = (30 * Math.PI) / 180; // angle d'ouverture illustratif
+  // Angle d'ouverture illustratif : 30°, réduit pour la longue porte des 3 portes afin de rester dans le cadre.
+  const a = Math.min((30 * Math.PI) / 180, Math.asin(560 / len));
   return `M ${hinge} ${y} L ${hinge + Math.cos(a) * len} ${y + side * Math.sin(a) * len}`;
 }
 
@@ -90,7 +96,7 @@ function Door({ id, hinge, end, side, state }: { id: OpeningId; hinge: number; e
   );
 }
 
-export function PoloTop({ states = {}, unavailable = false, doors = 5, class: cls, style }: PoloTopProps) {
+export function PoloTop({ states = {}, unavailable = false, doors = 3, class: cls, style }: PoloTopProps) {
   const tg = states.tailgate;
   const tgStroke = stroke(tg);
   return (

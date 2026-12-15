@@ -1,25 +1,24 @@
-import { PoloTop, OPENING_ANCHOR, TOP_VIEWBOX, type OpeningId, type OpeningState } from '../car/PoloTop';
+import { PoloTop, OPENINGS, openingAnchor, TOP_VIEWBOX, type OpeningId, type OpeningState } from '../car/PoloTop';
 import { Icon } from '../ui/icons';
 import { Metric } from '../ui/parts';
 import { useMockup } from '../model';
 
+/** La Polo de l'utilisateur est une 3 portes (donnée utilisateur, 15/12/2026). */
+const DOORS = 3;
 const CAR_W = 560;
 const CAR_H = (CAR_W * TOP_VIEWBOX.h) / TOP_VIEWBOX.w;
 const px = (id: OpeningId) => {
-  const a = OPENING_ANCHOR[id];
+  const a = openingAnchor(id, DOORS);
   return {
     x: ((a.x - TOP_VIEWBOX.x) / TOP_VIEWBOX.w) * CAR_W,
     y: ((a.y - TOP_VIEWBOX.y) / TOP_VIEWBOX.h) * CAR_H,
   };
 };
 
-const LABELS: Record<OpeningId, string> = {
-  frontRight: 'Avant droite',
-  rearRight: 'Arrière droite',
-  frontLeft: 'Avant gauche',
-  rearLeft: 'Arrière gauche',
-  tailgate: 'Hayon',
-};
+const LABELS: Record<OpeningId, string> =
+  DOORS === 3
+    ? { frontRight: 'Porte droite', frontLeft: 'Porte gauche', rearRight: '', rearLeft: '', tailgate: 'Hayon' }
+    : { frontRight: 'Avant droite', rearRight: 'Arrière droite', frontLeft: 'Avant gauche', rearLeft: 'Arrière gauche', tailgate: 'Hayon' };
 const STATE_TEXT: Record<OpeningState, { f: string; m: string }> = {
   open: { f: 'Ouverte', m: 'Ouvert' },
   closed: { f: 'Fermée', m: 'Fermé' },
@@ -27,17 +26,18 @@ const STATE_TEXT: Record<OpeningState, { f: string; m: string }> = {
 };
 
 /** Scénario de simulation : une porte ouverte, un hayon d'état inconnu (pour montrer les 3 états). */
-const SIM_STATES: Record<OpeningId, OpeningState> = {
+const SIM_ALL: Record<OpeningId, OpeningState> = {
   frontRight: 'open',
   rearRight: 'closed',
   frontLeft: 'closed',
   rearLeft: 'closed',
   tailgate: 'unknown',
 };
+const SIM_STATES: Partial<Record<OpeningId, OpeningState>> = Object.fromEntries(OPENINGS[DOORS].map((id) => [id, SIM_ALL[id]]));
 
 function Callout({ id, state }: { id: OpeningId; state: OpeningState }) {
   const p = px(id);
-  const side = id === 'tailgate' ? 'right' : OPENING_ANCHOR[id].y < 0 ? 'top' : 'bottom';
+  const side = id === 'tailgate' ? 'right' : openingAnchor(id, DOORS).y < 0 ? 'top' : 'bottom';
   const text = id === 'tailgate' ? STATE_TEXT[state].m : STATE_TEXT[state].f;
   // Légendes du côté droit au-dessus du dessin (au-delà d'une porte ouverte), filet jusqu'à l'arête.
   const label =
@@ -94,8 +94,8 @@ export function Vehicle() {
     <div class="vehicle">
       <section class="vehicle__plan">
         <div class="vehicle__car" style={{ width: `${CAR_W}px`, height: `${CAR_H}px` }}>
-          <PoloTop states={sim ? SIM_STATES : {}} unavailable={!sim} style={{ width: '100%', height: '100%' }} />
-          {sim && (Object.keys(SIM_STATES) as OpeningId[]).map((id) => <Callout key={id} id={id} state={SIM_STATES[id]} />)}
+          <PoloTop doors={DOORS} states={sim ? SIM_STATES : {}} unavailable={!sim} style={{ width: '100%', height: '100%' }} />
+          {sim && OPENINGS[DOORS].map((id) => <Callout key={id} id={id} state={SIM_ALL[id]} />)}
           {!sim && (
             <div class="vehicle__na">
               <div class="vehicle__na-title">États des ouvrants indisponibles</div>

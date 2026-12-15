@@ -11,7 +11,7 @@
 | D-05 | Téléphonie : application native conservée | Proposée | Oui (P-03, P-04) |
 | D-06 | Audio : focus audio Android, aucun son par défaut | Proposée | Oui (P-05) |
 | D-07 | Interface « état des ouvrants » indépendante de la source | Proposée | Non |
-| D-08 | Représentation de la Polo : rendu précalculé d'un modèle 3D issu de photos (ébauche v1) | **Ébauche en validation** | Oui (P-08 : lecture vidéo) |
+| D-08 | Représentation de la Polo : rendu précalculé d'un modèle 3D issu de photos | **Intégration validée ; modèle à refaire** (photos de la Polo de l'utilisateur) | Oui (P-08 : lecture vidéo) |
 | D-09 | Jetons Copper et police Inter | Proposée | Non |
 | D-10 | Cinq états de données, indicateur de simulation global | Proposée | Non |
 | D-11 | Maquette isolée avant refonte | **Appliquée** | Non |
@@ -119,7 +119,7 @@ interface BodyStateSnapshot {
 - `source: 'none'` est la valeur par défaut. La vue est alors atténuée et l'écran explique pourquoi (maquette, écran Véhicule « sources réelles »).
 - Le simulateur produit `source: 'simulated'`, signalé par l'indicateur global.
 - Une future source mesurée (si P-09 en trouve une) s'ajoute sans modifier l'interface.
-- 3 ou 5 portes : la vue de dessus accepte les deux (`doors: 3 | 5`).
+- 3 ou 5 portes : la vue de dessus accepte les deux (`doors: 3 | 5`). La Polo de l'utilisateur est une **3 portes** (15/12/2026) : c'est la valeur par défaut et celle de la maquette.
 
 ## D-08 — Représentation de la Polo : vectoriel maintenant, rendu précalculé ensuite
 
@@ -134,6 +134,8 @@ interface BodyStateSnapshot {
 - rendus hors appareil : vidéo de démarrage de 2,8 s et image fixe de l'Accueil.
 
 Ce chemin lève la question de licence du modèle. Provenance, paramètres et limites : `docs/design/3d/README.md`. La maquette en tient compte. L'application n'est pas modifiée tant que l'ébauche n'est pas validée.
+
+**Retour de l'utilisateur (15/12/2026)** — **L'intégration est validée** : vidéo de démarrage précalculée et image fixe identique sur l'Accueil. **Le modèle est à refaire en profondeur** à partir de photos de la Polo de l'utilisateur, une 3 portes **noire** (protocole : `docs/design/3d/PROTOCOLE_PHOTOS.md`). L'application ne reçoit le rendu qu'avec le modèle v2 validé.
 
 *Texte initial :* V1 maintenant. V2 seulement après accord sur le budget et sur la licence du modèle. Aucun moteur 3D temps réel n'est embarqué. Format V2 étudié :
 

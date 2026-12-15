@@ -66,8 +66,8 @@ export function Model3D() {
         <div>
           <SectionTitle over="4 · Limites connues" title="Ce que l’ébauche ne règle pas" />
           <ul class="m3d__list">
-            <li>Version 3 portes : à confirmer selon ta Polo (refaisable avec des photos de 5 portes).</li>
-            <li>Couleur : celle de la voiture photographiée, pas encore celle de ta Polo.</li>
+            <li>Carrosserie 3 portes, comme ta Polo ; mais détails et proportions d’une autre voiture : v2 à partir de tes photos.</li>
+            <li>Couleur : celle de la voiture photographiée ; ta Polo est noire (rendu noir prévu en v2).</li>
             <li>
               Creux dans la géométrie au-dessus du phare avant gauche (défaut de détourage de ma part) : invisible au
               cadrage retenu, corrigé à la prochaine génération.

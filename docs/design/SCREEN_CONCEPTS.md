@@ -43,7 +43,7 @@ Séquence de 3,6 s, détaillée dans `ANIMATION_GUIDELINES.md`. Elle se termine 
 
 ## 4. Véhicule — `mockups/04-vehicule-simulation.png`, `04b-vehicule-sources-reelles.png`
 
-- Vue de dessus de la Polo (5 portes par hypothèse ; 3 portes prévues). Chaque ouvrant porte un état : Ouvert (porte pivotée, cuivre), Fermé, Inconnu (pointillé et « ? »).
+- Vue de dessus de la Polo en **3 portes** (confirmé par l'utilisateur le 15/12/2026 ; la variante 5 portes reste disponible). Chaque ouvrant porte un état : Ouvert (porte pivotée, cuivre), Fermé, Inconnu (pointillé et « ? »).
 - Légendes à filet : état puis position (« Ouverte · Avant droite »).
 - Légende des 5 états en bas : Ouvert, Fermé, Inconnu, Indisponible, Simulé.
 - **Panneau de source** : en simulation, « États générés par le simulateur… Aucune donnée mesurée » ; en sources réelles, « Indisponible » avec l'explication (l'OBD-II ne transmet pas ces états ; une piste reste à vérifier).

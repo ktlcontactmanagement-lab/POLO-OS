@@ -117,8 +117,8 @@ Toute refonte doit conserver, sans régression (tests existants à garder verts)
 |---|---|---|
 | Modèle | Donnée utilisateur | Volkswagen Polo 9N, 2003, 1.2 essence |
 | Dimensions | **Vérifié (sources publiées)** | Longueur 3 897 mm, largeur 1 650 mm, hauteur 1 465 mm, empattement 2 460 mm (`docs/SOURCES.md`) |
-| Nombre de portes | **Inconnu** | La maquette suppose 5 portes ; une variante 3 portes est prévue dans la vue de dessus |
-| Teinte | **Inconnu** | Graphite neutre dans la maquette |
+| Nombre de portes | Donnée utilisateur (15/12/2026) | **3 portes**. La vue de dessus de la maquette est passée en 3 portes |
+| Teinte | Donnée utilisateur (15/12/2026) | **Noire**. Finition (unie, métallisée ou nacrée) et code peinture à confirmer (étiquette de données du véhicule) |
 | Version du moteur 1.2 (55 ou 64 ch) | **Inconnu** | Aucune puissance n'est affichée tant qu'elle n'est pas confirmée |
 | Prise OBD et protocole | **Hypothèse** | Ligne K probable (ISO 9141-2 ou KWP2000) ; détection automatique prévue (`hardware/OBD_STUDY.md`) |
 | États des portes et du hayon | **Non accessible à ce jour** | Voir §5.3 |
@@ -178,14 +178,14 @@ Aucune autre référence visuelle n'a été consultée ; aucune n'est citée san
 
 ## 8. Questions ouvertes (à valider par l'utilisateur)
 
-1. La Polo est-elle en **3 ou 5 portes** ? Quelle est sa **teinte** ?
+1. ~~La Polo est-elle en 3 ou 5 portes ? Quelle est sa teinte ?~~ **Répondu le 15/12/2026 : 3 portes, noire.** Reste à confirmer la finition du noir (code peinture).
 2. Quel est le **modèle exact** de l'autoradio (étiquette, menu « À propos »), la **version d'Android** et la **résolution** ?
 3. L'autoradio affiche-t-il déjà une **porte ouverte** ou la **température extérieure** (signe d'un boîtier CAN) ?
 4. Quel est le **nom de l'application téléphone** de l'autoradio ? Waze est-il installé ?
 5. L'autoradio propose-t-il **l'écran partagé** ou des **fenêtres flottantes** dans ses menus ?
 6. Existe-t-il des **commandes au volant** reliées à l'autoradio ?
 7. **CarPlay / Android Auto** : sans fil, filaire, ou absent ?
-8. Validez-vous la **direction de démarrage** (vectorielle maintenant, rendu précalculé plus tard sous licence) ?
+8. ~~Validez-vous la direction de démarrage ?~~ **Répondu le 15/12/2026 : l'intégration du rendu précalculé (vidéo de démarrage, image fixe de l'Accueil) est validée ; le modèle 3D est à refaire à partir de photos de la Polo de l'utilisateur** (`docs/design/3d/README.md`).
 9. Acceptez-vous un **test réversible du mode lanceur** (« une seule fois », sans le rendre permanent) ?
 
 Aucune de ces réponses ne bloque le travail logiciel : la maquette et l'architecture fonctionnent avec des valeurs par défaut prudentes.

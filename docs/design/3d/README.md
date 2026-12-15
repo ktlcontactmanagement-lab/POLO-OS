@@ -1,6 +1,6 @@
-# Modèle 3D de la Polo 9N — ébauche v1 (soumise à validation)
+# Modèle 3D de la Polo 9N — ébauche v1
 
-*Statut : **ébauche**. Rien de ce dossier n'est intégré à l'application (`src/`) ni à l'APK. Il alimente uniquement la maquette (`mockup/`), en attente de la validation de l'utilisateur.*
+*Statut : **ébauche v1 ; intégration validée, modèle à refaire** (retour de l'utilisateur du 15/12/2026, §7). Rien de ce dossier n'est intégré à l'application (`src/`) ni à l'APK. Il alimente uniquement la maquette (`mockup/`).*
 
 Demande : remplacer la silhouette vectorielle de la maquette, jugée « pas fidèle », par un modèle 3D obtenu à partir de photos d'une Polo 9N. Les photos devaient couvrir face, côté, arrière et autre côté, et passer par un générateur 3D open source. Le modèle est intégré comme convenu : cinématique de démarrage pré-rendue en 3/4 avant sous éclairage cuivre, puis image fixe sur l'Accueil. Il n'y a aucune 3D temps réel.
 
@@ -17,7 +17,7 @@ Les quatre vues montrent une seule et même voiture : une Polo 9N phase 1 (2002-
 
 - **Pourquoi ce jeu** : c'est le seul trouvé sur Commons qui montre la même voiture de face, de côté et de l'arrière, et non trois voitures différentes. Les autres candidates (même catégorie Commons) mélangeaient des couleurs, des carrosseries 3 et 5 portes, ou la phase 2 (2005+, autres phares), qui a été écartée.
 - **Aucune vue du côté droit** de cette voiture n'existe. Le 9N est quasi symétrique ; le profil retourné ne montre pas la trappe à carburant.
-- **3 portes** : la carrosserie de la Polo de l'utilisateur (3 ou 5 portes) n'est pas encore confirmée. Des jeux 5 portes existent sur Commons (par exemple « 2003 Volkswagen Polo E 1.2 55 (Front) / (Rear) », CC BY-SA 4.0), mais seulement en 3/4 avant et 3/4 arrière.
+- **3 portes** : c'est aussi la carrosserie de la Polo de l'utilisateur (confirmé le 15/12/2026).
 - Les photos réduites (480 px) et les entrées détourées réellement données au générateur sont dans `mockup/car/polo3d/sources/`.
 
 ## 2. Générateur : TRELLIS (Microsoft, licence MIT)
@@ -76,8 +76,8 @@ Le banc de rendu `tools/polo3d/render/` utilise three.js 0.187 dans Chromium san
 |---|---|---|
 | Creux dans la géométrie au-dessus du phare avant **gauche** | Le masque que j'ai peint pour effacer un débris sur la vue de face a mordu sur l'aile | Vue de face déjà re-détourée proprement (composante connexe) ; régénération dès que le quota GPU revient. Hors champ dans le cadrage retenu |
 | Reflets d'arbres et de ciel figés dans la texture (vitres, toit) | Hérités des photos | Atténués par l'étalonnage ; un modèle « studio » demanderait des photos sous ciel couvert |
-| Couleur = celle de la voiture photographiée | Photos d'une autre Polo | Variante graphite, ou ré-étalonnage vers la couleur réelle une fois connue |
-| 3 portes | Seul jeu cohérent trouvé | À refaire avec des photos 5 portes si nécessaire, idéalement celles de la Polo de l'utilisateur |
+| Couleur = celle de la voiture photographiée | Photos d'une autre Polo | La Polo de l'utilisateur est **noire** : la v2 sera rendue en noir réel, la variante graphite restant en repli |
+| Couleur et détails d'une autre Polo | Seul jeu cohérent trouvé (3 portes, comme la Polo de l'utilisateur) | v2 à partir des photos de la Polo de l'utilisateur (§7) |
 | Logo VW visible sur la calandre (texture) | Hérité des photos | Marque déposée de Volkswagen AG : acceptable pour un usage personnel non commercial ; à retirer de la texture en cas de diffusion |
 
 ## 6. Reproduire
@@ -87,3 +87,13 @@ Voir `tools/polo3d/README.md`. Il y a quatre étapes :
 2. génération : `SIMPLIFY=0.7 … multidiffusion 7 front,side,rear,side_mirror` ;
 3. nettoyage et rebouchage ;
 4. `make_jobs.py` puis `node drive.cjs`, et enfin encodage `ffmpeg` (commandes dans le README des outils).
+
+## 7. Retour de l'utilisateur et suite (15/12/2026)
+
+- **Intégration validée** : vidéo de démarrage précalculée (3/4 avant, 2,8 s) et image fixe identique sur l'Accueil.
+- **Modèle à refaire en profondeur** : la v1 vient de photos d'une autre Polo. L'utilisateur va photographier la sienne.
+- **Faits confirmés** : 3 portes (comme le jeu v1), **noire**. La finition du noir (unie, métallisée ou nacrée) reste à lire sur le code peinture.
+- **Teinte du rendu** : pas de préférence arrêtée ; les deux rendus v1 ont plu. La v2 sera montrée en noir réel, détaché du fond par la lumière cuivre, à côté de la variante graphite.
+- **Protocole de prise de vue** : `PROTOCOLE_PHOTOS.md`.
+- **Confidentialité** : les originaux restent chez l'utilisateur. Le dépôt ne reçoit que des copies réduites, détourées (fond supprimé), sans métadonnées EXIF ni GPS, plaque masquée.
+- **Quota GPU** : le quota gratuit ZeroGPU couvre environ 3 générations par jour. Les entrées seront donc préparées et vérifiées avant d'être envoyées.
